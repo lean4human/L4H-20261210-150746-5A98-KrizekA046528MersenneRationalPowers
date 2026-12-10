@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$,",
+      "id": "positive-input",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\sigma(n)$ be the sum of its positive divisors and $\\tau(n)$ their number.",
+      "id": "divisor-functions",
+      "lean_fragment": "(σ 1 n) ^ b = (σ 0 n) ^ a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Mersenne prime is a prime of the form $2^k-1$ for a positive integer $k$.",
+      "id": "mersenne-primes",
+      "lean_fragment": "∀ p ∈ S, p.Prime ∧ ∃ k : ℕ, 0 < k ∧ p + 1 = 2 ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product is finite and the empty product is $1$.",
+      "id": "finite-distinct-product",
+      "lean_fragment": "(∃ S : Finset ℕ,\n        n = (∏ p ∈ S, p) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist positive integers $a,b$ such that\n$$\n\\sigma(n)=\\tau(n)^{a/b}.\n$$\nEquivalently, the condition on the divisor functions is $\\sigma(n)^b=\\tau(n)^a$.",
+      "id": "positive-rational-exponent",
+      "lean_fragment": "∃ a b : ℕ, 0 < a ∧ 0 < b ∧ (σ 1 n) ^ b = (σ 0 n) ^ a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Krizek conjectured that $n$ is a product of distinct Mersenne primes if and only if",
+      "id": "full-equivalence",
+      "lean_fragment": "((∃ S : Finset ℕ,\n        n = (∏ p ∈ S, p) ∧\n          ∀ p ∈ S, p.Prime ∧ ∃ k : ℕ, 0 < k ∧ p + 1 = 2 ^ k) ↔\n      ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ (σ 1 n) ^ b = (σ 0 n) ^ a)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dad3cb3d44da643cf2f05463f403cfd06240f1b9",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the full characterization for all positive integers through a finite set of Mersenne primes and an equality of natural powers.",
+      "credit": "The OEIS entry credits Labos Elemer. Jaroslav Krizek proposed the conjecture on May 4, 2013. The fixed Trureturing theorem proves both implications.",
+      "motivation": "A046528 lists numbers by their prime factors. Krizek asked whether a relation between two divisor functions characterizes the same sequence.",
+      "statement": "For a positive integer $n$, let $\\sigma(n)$ be the sum of its positive divisors and $\\tau(n)$ their number. Krizek conjectured that $n$ is a product of distinct Mersenne primes if and only if there exist positive integers $a,b$ such that\n$$\n\\sigma(n)=\\tau(n)^{a/b}.\n$$\nEquivalently, the condition on the divisor functions is $\\sigma(n)^b=\\tau(n)^a$.",
+      "title": "Jaroslav Krizek’s OEIS A046528 conjecture on divisor functions and Mersenne prime products"
+    },
+    "zh": {
+      "contribution": "目标用互异梅森素数的有限乘积与清分母后的自然数幂等式，表达对每个正整数成立的完整双向刻画。",
+      "credit": "OEIS 条目署名 Labos Elemer。Jaroslav Krizek 于 2013 年 5 月 4 日提出猜想。Trureturing 的固定定理证明了两个方向。",
+      "motivation": "A046528 按素因子描述一列正整数。Krizek 问约数和与约数个数之间的有理幂关系能否刻画同一数列。",
+      "statement": "对正整数 $n$，记 $\\sigma(n)$ 为其所有正约数的和，$\\tau(n)$ 为其正约数的个数。Krizek 猜想，$n$ 是互不相同的梅森素数的乘积，当且仅当存在正整数 $a,b$ 使\n$$\n\\sigma(n)=\\tau(n)^{a/b}.\n$$\n约数函数的这一条件等价于 $\\sigma(n)^b=\\tau(n)^a$。",
+      "title": "Jaroslav Krizek 关于约数函数与梅森素数乘积的 OEIS A046528 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-150746-5A98-KrizekA046528MersenneRationalPowers",
+  "review_scope": {
+    "boundary_cases": "The term 1 admits the empty product and witnesses a = b = 1. The guard 0 < n implements the positive-input domain.",
+    "correspondence": {
+      "conclusion": "For each positive n, the product and the positive rational-power properties imply one another.",
+      "correspondence": "The source and Lean share the admissible inputs and factors. Positivity lets one clear the denominator b and recover the original relation by a positive root.",
+      "definitions": "The finite set gives distinct factors, each prime one less than a positive power of two. The scoped divisor functions σ 1 and σ 0 give the sum and count.",
+      "hypotheses": "The input n is strictly positive. Each Mersenne exponent k and both witnesses a and b are positive integers.",
+      "reviewer": "site-review-wD_1Z-aNgeLJhV3ZLgDmzPdlxotPIPKRs_n8FjuPzZo",
+      "scope": "The target is Krizek’s A046528 conjecture including the first term 1. The classical divisor-sum power-of-two classification and linked sequences have separate source coordinates.",
+      "source_statement": "The A046528 NAME identifies products of distinct Mersenne primes. Krizek’s sixth comment conjectures that the sequence comprises exactly the numbers satisfying the positive rational-power relation."
+    },
+    "dependencies": "Mathlib provides Finset, natural primes, natural powers and the scoped divisor function. The Trureturing proof is cited separately.",
+    "domains": "The target uses natural numbers with strict positivity for n, a, b and each factor’s k. The factors range over one finite set.",
+    "nonvacuity": "The source example 93 has distinct prime factors 3 and 31 and realizes σ(93) = 128 and τ(93) = 4 with exponent 7/2.",
+    "preparer": "site-publication-dad3cb3d44da643cf2f05463f403cfd06240f1b9",
+    "reviewer": "site-review-wD_1Z-aNgeLJhV3ZLgDmzPdlxotPIPKRs_n8FjuPzZo",
+    "source_sha256": "4a2d45e1c428c84fe5ee618e5cebf1a2eb5eaee415696222022e7b7b8d4cb2a9",
+    "target_digest": "274cac7be00b3c7be47d93544c8891ea336e38d36079c67350ec8455a93dc987"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jaroslav Krizek"
+    ],
+    "locator": "A046528, NAME (%N) and the sixth COMMENTS entry (%C), beginning “Supersequence of A051281” and including “Conjecture: numbers n such that”, signed Jaroslav Krizek, May 4, 2013.",
+    "path": "README.md",
+    "prior_credit": "Labos Elemer is credited with the sequence entry. Jaroslav Krizek proposed the equivalence on May 4, 2013. The pinned TrureTuring result proves the full equivalence for every positive integer.",
+    "revision": "dad3cb3d44da643cf2f05463f403cfd06240f1b9",
+    "sha256": "4a2d45e1c428c84fe5ee618e5cebf1a2eb5eaee415696222022e7b7b8d4cb2a9"
+  },
+  "source_digest": "4a2d45e1c428c84fe5ee618e5cebf1a2eb5eaee415696222022e7b7b8d4cb2a9",
+  "sources": {
+    "README.md": {
+      "sha256": "4a2d45e1c428c84fe5ee618e5cebf1a2eb5eaee415696222022e7b7b8d4cb2a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ArithmeticFunction.sigma\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ((∃ S : Finset ℕ,\n        n = (∏ p ∈ S, p) ∧\n          ∀ p ∈ S, p.Prime ∧ ∃ k : ℕ, 0 < k ∧ p + 1 = 2 ^ k) ↔\n      ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ (σ 1 n) ^ b = (σ 0 n) ^ a)\n",
+    "state": "preparing",
+    "target_digest": "274cac7be00b3c7be47d93544c8891ea336e38d36079c67350ec8455a93dc987"
+  },
+  "target_id": "proposition"
+}

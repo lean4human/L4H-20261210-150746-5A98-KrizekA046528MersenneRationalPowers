@@ -24,6 +24,30 @@
           "value": "这一猜想用输入整数的素因数分解刻画约数和与约数个数之间的关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The term 1 admits the empty product and witnesses a = b = 1. The guard 0 < n implements the positive-input domain.",
+        "correspondence": {
+          "conclusion": "For each positive n, the product and the positive rational-power properties imply one another.",
+          "correspondence": "The source and Lean share the admissible inputs and factors. Positivity lets one clear the denominator b and recover the original relation by a positive root.",
+          "definitions": "The finite set gives distinct factors, each prime one less than a positive power of two. The scoped divisor functions σ 1 and σ 0 give the sum and count.",
+          "hypotheses": "The input n is strictly positive. Each Mersenne exponent k and both witnesses a and b are positive integers.",
+          "reviewer": "site-review-wD_1Z-aNgeLJhV3ZLgDmzPdlxotPIPKRs_n8FjuPzZo",
+          "scope": "The target is Krizek’s A046528 conjecture including the first term 1. The classical divisor-sum power-of-two classification and linked sequences have separate source coordinates.",
+          "source_statement": "The A046528 NAME identifies products of distinct Mersenne primes. Krizek’s sixth comment conjectures that the sequence comprises exactly the numbers satisfying the positive rational-power relation."
+        },
+        "dependencies": "Mathlib provides Finset, natural primes, natural powers and the scoped divisor function. The Trureturing proof is cited separately.",
+        "domains": "The target uses natural numbers with strict positivity for n, a, b and each factor’s k. The factors range over one finite set.",
+        "evidence": {
+          "audit_sha256": "dc87b336efbf2dc868621f224d93235e396f170b0dc42a00b2aa2d3df445f2e6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1467818c2f5467c95549b5761501e5cab42de649a8c75e22828963798f622a61"
+        },
+        "nonvacuity": "The source example 93 has distinct prime factors 3 and 31 and realizes σ(93) = 128 and τ(93) = 4 with exponent 7/2.",
+        "preparer": "site-publication-dad3cb3d44da643cf2f05463f403cfd06240f1b9",
+        "reviewer": "site-review-wD_1Z-aNgeLJhV3ZLgDmzPdlxotPIPKRs_n8FjuPzZo",
+        "source_sha256": "4a2d45e1c428c84fe5ee618e5cebf1a2eb5eaee415696222022e7b7b8d4cb2a9",
+        "target_digest": "274cac7be00b3c7be47d93544c8891ea336e38d36079c67350ec8455a93dc987"
+      },
       "source": {
         "authors": [
           "Jaroslav Krizek"
@@ -34,7 +58,7 @@
         "revision": "dad3cb3d44da643cf2f05463f403cfd06240f1b9",
         "sha256": "4a2d45e1c428c84fe5ee618e5cebf1a2eb5eaee415696222022e7b7b8d4cb2a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "274cac7be00b3c7be47d93544c8891ea336e38d36079c67350ec8455a93dc987"
     }
   }

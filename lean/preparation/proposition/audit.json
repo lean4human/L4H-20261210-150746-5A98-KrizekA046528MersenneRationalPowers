@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The OEIS data start at 1, which passes the guard. The implication imposes no obligation at zero.",
+      "clause": "positive-input",
+      "conclusion": "Each positive n must satisfy the full equivalence between the factorization and rational-power properties.",
+      "definitions": "The natural number type with the strict inequality 0 < n gives exactly the positive integers.",
+      "dependencies": "Mathlib supplies natural numbers and their standard strict order.",
+      "hypotheses": "The strict inequality is a guard outside the equivalence and applies to both implications.",
+      "nonvacuity": "The domain includes the first listed number 1 and the explicit OEIS example 93.",
+      "quantifiers": "The statement applies to every positive integer n and scopes all witnesses to that same n.",
+      "scope_and_credit": "The domain follows the A046528 sequence context and Krizek’s signed sixth comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1, the sole positive divisor is 1 and both arithmetic functions have value 1.",
+      "clause": "divisor-functions",
+      "conclusion": "The exponent b applies to the divisor sum and the exponent a to the divisor count.",
+      "definitions": "Mathlib σ j n sums the jth powers of the divisors of n. At j = 1 this gives the sum and at j = 0 it counts the divisors.",
+      "dependencies": "Mathlib supplies the divisor-power-sum function and the ArithmeticFunction.sigma notation scope.",
+      "hypotheses": "For positive n, its positive divisors include 1, so the sum and count are positive integers.",
+      "nonvacuity": "At n = 93 the divisor sum and count are 128 and 4, respectively, as in Krizek’s example.",
+      "quantifiers": "The two functions are evaluated at the same universally quantified positive n.",
+      "scope_and_credit": "The divisor functions are those used in the A046528 comments and Krizek’s arithmetic example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the candidate p = 1 fails primality. The empty set has no factor obligations.",
+      "clause": "mersenne-primes",
+      "conclusion": "Each factor on the product side belongs to the Mersenne-prime family in the OEIS sequence definition.",
+      "definitions": "The conjunction requires p to be prime and one less than a positive power of two, written as p + 1 = 2 ^ k.",
+      "dependencies": "The translation uses natural number addition and exponentiation together with Mathlib primality.",
+      "hypotheses": "Both p.Prime and 0 < k are required for each member of the finite set.",
+      "nonvacuity": "The prime p = 3 with witness k = 2 is a concrete permitted factor.",
+      "quantifiers": "Each member p of the finite set has its own existential exponent k in the natural numbers.",
+      "scope_and_credit": "The A046528 NAME links to A000668 for the primes and the fifth comment links to their exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking the empty Finset gives the product 1, agreeing with the first term of the OEIS data.",
+      "clause": "finite-distinct-product",
+      "conclusion": "The equality between n and the finite product formalizes the factorization in A046528’s NAME.",
+      "definitions": "A Finset contains each member once, so the product uses every chosen prime factor with multiplicity one.",
+      "dependencies": "Mathlib Finset and the BigOperators product supply distinctness and the empty product identity.",
+      "hypotheses": "The product equality and the prime conditions must hold for the same existential witness.",
+      "nonvacuity": "The empty set witnesses the value 1 and the set {3, 31} witnesses the listed product 93.",
+      "quantifiers": "For each relevant n the product side asks for one Finset of natural numbers of arbitrary finite size.",
+      "scope_and_credit": "Labos Elemer receives the sequence entry credit. Krizek’s conjecture uses the sequence as one side of the characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 both bases are 1 and the positive witnesses a = b = 1 satisfy the equality.",
+      "clause": "positive-rational-exponent",
+      "conclusion": "Taking bth powers gives the natural number equation in the target, with σ(n) raised to b and τ(n) raised to a.",
+      "definitions": "For positive bases and b > 0, the unique positive bth root of σ(n)^b = τ(n)^a recovers σ(n) = τ(n)^(a/b).",
+      "dependencies": "The bridge uses the laws of positive rational powers. The Lean target expresses the result with natural number powers.",
+      "hypotheses": "The comment requires both witnesses to be integers at least one. The Lean guards express exactly that condition.",
+      "nonvacuity": "The source example n = 93 has witnesses a = 7 and b = 2, since 128 squared is 4 to the seventh power.",
+      "quantifiers": "The witnesses a and b range over the natural numbers and are existentially quantified for each n.",
+      "scope_and_credit": "Krizek’s sixth comment of May 4, 2013 supplies the exponent condition and the n = 93 example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target covers n = 1 in both directions using the empty product and positive exponent witnesses.",
+      "clause": "full-equivalence",
+      "conclusion": "The biconditional requires the product to imply the power equality and the power equality to imply the product.",
+      "definitions": "The two predicates are a finite product of distinct Mersenne primes and the equality of positive natural powers.",
+      "dependencies": "Mathlib supplies the arithmetic functions and finite products. The fixed Trureturing result supplies the proof as a separate citation.",
+      "hypotheses": "Each implication assumes its antecedent and both share the original restriction n > 0.",
+      "nonvacuity": "At n = 93 both sides hold, with the source exponent 7/2 and the product of the primes 3 and 31.",
+      "quantifiers": "Both implications concern the same arbitrary positive n, with each existential witness scoped to its own predicate.",
+      "scope_and_credit": "A046528’s NAME and Krizek’s sixth comment identify the two sides. The fixed Trureturing declaration proves the complete equivalence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1467818c2f5467c95549b5761501e5cab42de649a8c75e22828963798f622a61",
+  "repository": "lean4human/L4H-20261210-150746-5A98-KrizekA046528MersenneRationalPowers",
+  "reviewer_operation": "site-review-wD_1Z-aNgeLJhV3ZLgDmzPdlxotPIPKRs_n8FjuPzZo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A046528 NAME and Krizek’s signed sixth comment specify one sequence equality. The frozen statement and target cover the whole positive-integer domain, the distinct Mersenne-prime products, the two divisor functions, the positive rational exponent via an equivalent equality, and both implications. The sequence begins at 1, covered by the empty product. Other comments and links supply known characterizations and related sequences with their own source coordinates.",
+  "source_digest": "4a2d45e1c428c84fe5ee618e5cebf1a2eb5eaee415696222022e7b7b8d4cb2a9",
+  "target_id": "proposition"
+}
